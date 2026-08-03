@@ -1,0 +1,35 @@
+# =====================================================================
+#  Meridian Library Management System - database configuration TEMPLATE
+#
+#  Copy this file to `db.properties` in the project root and fill in your
+#  own values, or simply run ./db/setup.sh which generates it for you with
+#  a randomly created password.
+#
+#  `db.properties` is listed in .gitignore and is NEVER committed. It also
+#  lives in the project root rather than src/main/resources, so that the
+#  credentials are not copied into target/classes and packaged inside the
+#  distributable jar.
+#
+#  Every value below can be overridden at runtime, which is how a real
+#  deployment would supply secrets:
+#     LIBRARY_DB_URL, LIBRARY_DB_USER, LIBRARY_DB_PASSWORD   (environment)
+#     -Dlibrary.db.url, -Dlibrary.db.user, -Dlibrary.db.password  (JVM)
+#  The JVM property wins, then the environment variable, then this file.
+# =====================================================================
+
+db.url=jdbc:mysql://localhost:3306/library_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=library_app
+db.password=CHANGE_ME
+
+# Connection pool sizing
+db.pool.maximumPoolSize=10
+db.pool.minimumIdle=2
+db.pool.connectionTimeoutMs=8000
+
+# Database used by the integration test suite (mvn verify)
+db.test.url=jdbc:mysql://localhost:3306/library_test_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+
+# Business rules
+library.loanPeriodDays=14
+library.maxLoansPerMember=5
+library.overdueScanIntervalSeconds=60

@@ -1,0 +1,16 @@
+.claude
+GEMINI.md
+docs/
+
+# Build output
+target/
+
+# Local database credentials - NEVER committed (see db.properties.example)
+src/main/resources/db.properties
+db.properties
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
